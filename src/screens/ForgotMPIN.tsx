@@ -99,8 +99,8 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     padding: 25,
     elevation: 8,
-    marginTop: 120,
-    marginBottom: 120,
+    marginTop: 180,
+    marginBottom: 250,
   },
   label: {
     marginTop: 15,

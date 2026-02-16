@@ -47,24 +47,33 @@ const SetMPIN = ({ navigation }: any) => {
           </Text>
 
           <Input
-            placeholder="Enter new MPIN"
-            secureTextEntry
-            keyboardType="numeric"
-            maxLength={6}
-            onChangeText={setMpin}
-          />
+  placeholder="Enter new MPIN"
+  secureTextEntry
+  keyboardType="numeric"
+  maxLength={6}
+  value={mpin}
+  onChangeText={(text: string) => {
+    const cleaned = text.replace(/[^0-9]/g, "");
+    setMpin(cleaned);
+  }}
+/>
 
           <Text bold style={styles.label}>
             Confirm MPIN
           </Text>
 
-          <Input
-            placeholder="Confirm MPIN"
-            secureTextEntry
-            keyboardType="numeric"
-            maxLength={6}
-            onChangeText={setConfirmMpin}
-          />
+  <Input
+  placeholder="Confirm MPIN"
+  secureTextEntry
+  keyboardType="numeric"
+  maxLength={6}
+  value={confirmMpin}
+  onChangeText={(text: string) => {
+    const cleaned = text.replace(/[^0-9]/g, "");
+    setConfirmMpin(cleaned);
+  }}
+/>
+
 
           <Button
             color="lightblue"
@@ -104,8 +113,8 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     padding: 25,
     elevation: 8,
-    marginTop: 120, // Push card down from top
-    marginBottom: 120, // Add bottom margin for better spacing on smaller screens
+      marginTop: 180,
+    marginBottom: 250,
   },
   label: {
     marginTop: 15,

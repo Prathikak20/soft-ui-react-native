@@ -23,8 +23,8 @@ const Login = ({ navigation }: any) => {
     }
 
     // ✅ MPIN validation
-    if (mpin.length !== 4) {
-      setMpinError("MPIN must be exactly 4 digits");
+    if (mpin.length !== 4 && mpin.length !== 6) {
+      setMpinError("MPIN must be exactly 4 or 6 digits");
       valid = false;
     }
 
@@ -142,8 +142,8 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     padding: 25,
     elevation: 6,
-    marginTop: 120,
-    marginBottom: 120,
+    marginTop: 180,
+    marginBottom: 250,
   },
   label: {
     marginBottom: 5,
